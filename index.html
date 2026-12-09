@@ -6,7 +6,7 @@
 <title>8 Miles Barbershop</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%230b0b0b%22/%3E%3Ctext x=%2216%22 y=%2224%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2222%22 fill=%22%23f0efec%22 text-anchor=%22middle%22%3E8%3C/text%3E%3C/svg%3E">
-<meta name="claude:search" content="Test website for a barbershop called 8 Miles, version 6, rebuilt after a dark black and white barbershop template Mo showed: near black ground, white capital letters in Inter Tight, square white buttons, black and white photos cut from the real shop photo. It opens on a short video that pulls back from the stripes of a chrome barber pole on light grey, then the name, a tagline and a Start button appear. Then a nav with centred links and a white button, a hero with a huge bold headline and a thin second word beside a tall shop photo, a wide ceiling photo strip, an about block with two overlapping photos, address and opening hours, a ruled price list with turn arrows, a team carousel to pick a barber, a Google reviews preview without invented reviews, booking rows per barber with the next free time, a footer with a sitemap and a white closing band. Each barber has a page with a haircut gallery and an appointment request calendar; a shop view demo lets the barber accept or decline requests.">
+<meta name="claude:search" content="Test website for a barbershop called 8 Miles, version 6, rebuilt after a dark black and white barbershop template Mo showed: near black ground, white capital letters in Inter Tight, square white buttons, black and white photos cut from the real shop photo. It opens on a short video that pulls back from the stripes of a chrome barber pole on light grey, then the name, a tagline and a Start button appear. Then a nav with centred links and a white button, a hero with a huge bold headline and a thin second word beside a tall black and white portrait, a wide photo strip of a beard trim, an about block with two overlapping photos, address and opening hours, a ruled price list with turn arrows, a team carousel to pick a barber and book with him, a staggered black and white gallery, a Google reviews preview without invented reviews, a footer with a sitemap and a white closing band. Each barber has a page with a haircut gallery and an appointment request calendar; a shop view demo lets the barber accept or decline requests.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&display=swap" rel="stylesheet">
@@ -107,9 +107,9 @@ a{color:inherit}
 .hmeta b{color:var(--ink);font-weight:500}
 .hact{display:flex;flex-wrap:wrap;gap:10px}
 .hpic,.hstrip{position:relative;overflow:hidden;background:#1a1a1a}
-.hpic i,.hstrip i{position:absolute;inset:0;background:url(foto-hero.jpg) 50% 42%/cover;transform:scale(1.06);transition:transform 1.4s var(--ease-in)}
+.hpic i,.hstrip i{position:absolute;inset:0;background:url(bild-hero.jpg) 50% 30%/cover;transform:scale(1.06);transition:transform 1.4s var(--ease-in)}
 .hstrip{height:clamp(190px,26vw,400px);margin-top:clamp(16px,2vw,28px)}
-.hstrip i{background-image:url(foto-decke.jpg);background-position:50% 35%}
+.hstrip i{background-image:url(bild-streifen.jpg);background-position:50% 50%}
 .hero.in .hpic i,.hero.in .hstrip i{transform:none}
 .hfade{opacity:0;transform:translateY(12px);transition:opacity 600ms var(--ease-in),transform 600ms var(--ease-in)}
 .hero.in .hfade{opacity:1;transform:none}
@@ -280,17 +280,12 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
 .plist .arw{grid-column:1;grid-row:1/span 2;color:var(--mute);display:flex}
 .plist li>b{grid-column:2}
 .plist .pp{grid-column:3;grid-row:1/span 2;font:500 14px/1 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
-/* booking rows, one per barber, like a service list with a white button */
-.blist{border-top:1px solid var(--line)}
-.brow{display:grid;grid-template-columns:76px minmax(0,1.2fr) minmax(0,1fr) auto;gap:14px 32px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;transition:background-color 160ms var(--ease)}
-.bth{position:relative;display:block;width:76px;aspect-ratio:4/5;overflow:hidden}
-.bth .slot b{font-size:34px}
-.bnm{display:grid;gap:4px}
-.bnm b{font:500 14px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase}
-.bnm small,.bnf{font-size:12px;line-height:1.6;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.bnf b{display:block;color:var(--ink);font-weight:500}
-.brow .go{margin:0;border:1px solid var(--ink)}
-.brow .go.out{background:transparent;color:var(--ink);border-color:var(--line2)}
+/* gallery: staggered columns like the template, every photo in black and white */
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(11,clamp(34px,3.6vw,52px));gap:clamp(8px,1vw,14px)}
+.gi{position:relative;margin:0;overflow:hidden;background:#1a1a1a}
+.gi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:transform 700ms var(--ease)}
+.g1{grid-area:1/1/8/2}.g2{grid-area:1/2/5/3}.g3{grid-area:1/3/7/4}.g4{grid-area:1/4/6/5}.g5{grid-area:5/2/10/3}.g6{grid-area:6/4/12/5}
+.g1 img{object-position:50% 30%}.g4 img{object-position:50% 40%}
 /* hover only for a fine pointer */
 @media (hover:hover) and (pointer:fine){
   .btn:hover:not(:disabled){background:transparent;color:var(--ink);border-color:var(--ink);transition-duration:150ms}
@@ -299,19 +294,17 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
   .fband .btn:hover:not(:disabled){background:#0b0b0b;color:#f0efec}
   .btn:hover::after,.tl:hover::after{transform:translateX(3px);transition-duration:150ms}
   .tl:hover span{background-size:100% 1px,100% 1px;background-position:left bottom,left bottom;transition-duration:150ms}
+  .gi:hover img{transform:scale(1.03)}
   .links a:hover{color:var(--ink)}
   .links a:hover::after{transform:scaleX(1);transform-origin:left;transition-duration:150ms}
   .flinks a:hover{color:var(--ink)}
-  .brow:hover{background:#101010}
-  .brow:hover .go{background:#d6d4cf;border-color:#d6d4cf}
-  .brow:hover .go.out{background:transparent;border-color:var(--ink)}
   .opt:hover,.day:hover:not(:disabled),.tm:hover:not(:disabled),.arrow:hover,.rnav button:hover,.fchip:hover{border-color:var(--ink)}
 }
-@media(max-width:1000px){.rtrack{grid-auto-columns:calc((100% - 24px)/2)}.links{gap:6px 18px}.brow{grid-template-columns:76px minmax(0,1fr) auto}.bth{grid-row:1/span 2}.bnf{grid-column:2}.brow .go{grid-column:3;grid-row:1/span 2}}
+@media(max-width:1000px){.rtrack{grid-auto-columns:calc((100% - 24px)/2)}.links{gap:6px 18px}}
 @media(max-width:900px){.hgrid2{grid-template-columns:minmax(0,1fr);min-height:0}.htext{padding:36px 0 28px}.hpic{aspect-ratio:4/5;max-height:78svh}.about{grid-template-columns:minmax(0,1fr)}.bgrid{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.req{grid-template-columns:100px minmax(0,1fr)}.act{grid-column:1/-1}}
 @media(max-width:760px){.bpgrid{grid-template-columns:minmax(0,1fr)}.bpphoto{max-width:360px;width:100%}.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.nav .wrap{grid-template-columns:minmax(0,1fr) auto;padding-block:8px;min-height:60px}.links{grid-column:1/-1;order:3;justify-content:flex-start;gap:22px;overflow-x:auto;scrollbar-width:none}.links a{flex:none;padding:8px 0}.navcta{display:none}.arrow{display:none}.pbar{display:block}.shead{margin-bottom:36px}.foot{padding-bottom:96px}.shead>p{text-align:left}}
-@media(max-width:600px){.hbot{display:grid;justify-content:stretch}.hact{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.hact .btn{padding:0 10px;white-space:nowrap}.rtrack{grid-auto-columns:84%;gap:16px}.rbar{display:none}.rfoot{justify-content:space-between}.row2,.svcs{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:minmax(0,1fr)}.req{grid-template-columns:minmax(0,1fr)}.when{display:flex;align-items:baseline;gap:12px}.fbot a{margin-left:0}.brow{grid-template-columns:64px minmax(0,1fr);gap:10px 16px;align-items:start}.bth{width:64px;grid-row:1/span 3}.bnf,.brow .go{grid-column:2}.brow .go{justify-self:start;grid-row:auto}.ainfo{grid-template-columns:minmax(0,1fr)}.svpic{width:96px}.plist li{grid-template-columns:22px minmax(0,1fr) auto;gap:2px 12px}.bpname{font-size:64px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tc,.hpic i,.hstrip i,.h1 .ln>span,.hstil .ln>span,.hfade,.pbar{transition:none}.pname>*,.ivid,.scrim{transition:none}}
+@media(max-width:600px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(15,44px);gap:8px}.g1{grid-area:1/1/6/2}.g2{grid-area:1/2/5/3}.g3{grid-area:5/2/10/3}.g4{grid-area:6/1/11/2}.g5{grid-area:11/1/16/2}.g6{grid-area:10/2/16/3}.hbot{display:grid;justify-content:stretch}.hact{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.hact .btn{padding:0 10px;white-space:nowrap}.rtrack{grid-auto-columns:84%;gap:16px}.rbar{display:none}.rfoot{justify-content:space-between}.row2,.svcs{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:minmax(0,1fr)}.req{grid-template-columns:minmax(0,1fr)}.when{display:flex;align-items:baseline;gap:12px}.fbot a{margin-left:0}.ainfo{grid-template-columns:minmax(0,1fr)}.svpic{width:96px}.plist li{grid-template-columns:22px minmax(0,1fr) auto;gap:2px 12px}.bpname{font-size:64px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gi img{transition:none}.tc,.hpic i,.hstrip i,.h1 .ln>span,.hstil .ln>span,.hfade,.pbar{transition:none}.pname>*,.ivid,.scrim{transition:none}}
 </style>
 </head>
 <body>
@@ -331,10 +324,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
       <a href="#ueber">Über uns</a>
       <a href="#leistungen">Preise</a>
       <a href="#team">Team</a>
+      <a href="#galerie">Galerie</a>
       <a href="#bewertungen">Bewertungen</a>
-      <a href="#termin">Termin</a>
     </div>
-    <a class="btn sm navcta" href="#termin">Termin anfragen</a>
+    <a class="btn sm navcta" href="#team">Termin anfragen</a>
   </div>
 </nav>
 
@@ -348,7 +341,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
         <p class="hstil" aria-hidden="true"><span class="ln"><span>Stil.</span></span></p>
         <div class="hbot hfade d2">
           <div class="hmeta"><b>8 Miles Barbershop</b><span>Adresse folgt</span><span>Mo bis Fr 10 bis 19 Uhr</span><span>Sa 9 bis 18 Uhr</span></div>
-          <div class="hact"><a class="btn" id="herobtn" href="#termin">Termin anfragen</a><a class="btn out" href="#leistungen">Preise</a></div>
+          <div class="hact"><a class="btn" id="herobtn" href="#team">Termin anfragen</a><a class="btn out" href="#leistungen">Preise</a></div>
         </div>
       </div>
       <div class="hpic" role="img" aria-label="Die Stühle im Laden mit gestreiften Umhängen, schwarz weiß"><i></i></div>
@@ -376,7 +369,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
 <section class="band" id="leistungen">
   <div class="wrap">
     <div class="svhead">
-      <div><h2>Leistungen</h2><p class="up">Preise in Euro, mit der Zeit,<br>die dein Barber dafür einplant.</p><a class="tl" href="#termin"><span>Termin anfragen</span></a></div>
+      <div><h2>Leistungen</h2><p class="up">Preise in Euro, mit der Zeit,<br>die dein Barber dafür einplant.</p><a class="tl" href="#team"><span>Termin anfragen</span></a></div>
       <div class="svpic" role="img" aria-label="Der Holzboden im Laden mit Barberstühlen"></div>
     </div>
     <ul class="plist" id="plH"></ul><ul class="plist" id="plB"></ul>
@@ -396,6 +389,20 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
   </div>
 </section>
 
+<section class="band" id="galerie">
+  <div class="wrap">
+    <div class="shead center"><h2>Galerie</h2><p>Schnitte, Bärte und Handwerk.</p></div>
+    <div class="gallery">
+      <figure class="gi g1"><img src="galerie-1.jpg" alt="Barber rasiert mit dem Messer eine Kontur am Bart" loading="lazy" decoding="async"></figure>
+      <figure class="gi g2"><img src="galerie-2.jpg" alt="Junger Mann mit kurzem Schnitt im Profil" loading="lazy" decoding="async"></figure>
+      <figure class="gi g3"><img src="galerie-3.jpg" alt="Barber schneidet mit Kamm und Effilierschere" loading="lazy" decoding="async"></figure>
+      <figure class="gi g4"><img src="galerie-4.jpg" alt="Fade mit rasierter Linie am Hinterkopf" loading="lazy" decoding="async"></figure>
+      <figure class="gi g5"><img src="galerie-5.jpg" alt="Porträt eines Mannes mit vollem Haar" loading="lazy" decoding="async"></figure>
+      <figure class="gi g6"><img src="galerie-6.jpg" alt="Mann mit Quiff und gepflegtem Bart" loading="lazy" decoding="async"></figure>
+    </div>
+  </div>
+</section>
+
 <section class="band alt" id="bewertungen">
   <div class="wrap">
     <div class="shead">
@@ -407,12 +414,6 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
   </div>
 </section>
 
-<section class="band" id="termin">
-  <div class="wrap">
-    <div class="shead center"><h2>Termin anfragen</h2><p>Jeder Barber hat seinen eigenen Kalender. Wähl aus, bei wem du deinen Termin möchtest.</p></div>
-    <div class="blist" id="tiles"></div>
-  </div>
-</section>
 </div>
 
 <main id="bp" hidden></main>
@@ -433,18 +434,18 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
 
 <footer class="foot" id="kontakt">
   <div class="wrap fgrid">
-    <div><span class="label">Seiten</span><div class="flinks"><a href="#top">Start</a><a href="#ueber">Über uns</a><a href="#leistungen">Preise</a><a href="#team">Team</a><a href="#termin">Termin</a></div></div>
+    <div><span class="label">Seiten</span><div class="flinks"><a href="#top">Start</a><a href="#ueber">Über uns</a><a href="#leistungen">Preise</a><a href="#team">Team</a><a href="#galerie">Galerie</a></div></div>
     <div><span class="label">Adresse</span><p class="fname">8 Miles Barbershop</p><p class="mute">Adresse folgt</p></div>
     <div><span class="label">Öffnungszeiten</span><dl class="hours"><dt>Montag bis Freitag</dt><dd>10 bis 19 Uhr</dd><dt>Samstag</dt><dd>9 bis 18 Uhr</dd><dt>Sonntag</dt><dd>geschlossen</dd></dl></div>
     <div><span class="label">Kontakt</span><p class="mute">Telefon und Mail folgen</p></div>
   </div>
   <div class="fband">
-    <div class="fbtop"><h2>Mehr als nur ein Haarschnitt.</h2><div class="fside"><span class="label">Dein nächster Termin</span><a class="btn out" href="#termin">Termin anfragen</a></div></div>
+    <div class="fbtop"><h2>Mehr als nur ein Haarschnitt.</h2><div class="fside"><span class="label">Dein nächster Termin</span><a class="btn out" href="#team">Termin anfragen</a></div></div>
     <div class="fbot"><span>© 2026 8 Miles Barbershop</span><span>Impressum</span><span>Datenschutz</span><button class="lnk" type="button" id="replay">Intro nochmal ansehen</button><a href="#shop">Shop Ansicht (Demo)</a></div>
   </div>
 </footer>
 
-<div class="pbar" id="pbar"><a class="btn" id="pbarbtn" href="#termin">Termin anfragen</a></div>
+<div class="pbar" id="pbar"><a class="btn" id="pbarbtn" href="#team">Termin anfragen</a></div>
 
 <script>
 {
@@ -547,8 +548,6 @@ const rGo=dir=>{const {first,vis,step}=rState();rtrack.scrollTo({left:Math.max(0
 $('rprev').addEventListener('click',()=>rGo(-1));$('rnext').addEventListener('click',()=>rGo(1));
 const rro=new ResizeObserver(rUpd);rro.observe(rtrack);
 
-/* main page tiles */
-const renderTiles=()=>{$('tiles').innerHTML=['yaser','nasser','hussein','neu'].map(id=>{const b=byId(id),th=`<span class="bth">${slot(b.unknown?'8':b.name[0])}</span>`,nm=`<span class="bnm"><b>${b.name}</b><small>${b.role}</small></span>`;return b.unknown?`<a class="brow" href="#neu">${th}${nm}<span class="bnf">Bald buchbar</span><span class="go out">Profil ansehen</span></a>`:`<a class="brow" href="#${id}" data-goto="book">${th}${nm}<span class="bnf">Nächste freie Zeit<b>${nextFree(id)}</b></span><span class="go">Termin anfragen</span></a>`}).join('')};
 
 /* barber page */
 let bk={b:null,service:'schnitt',date:null,time:null},gotoBook=false,flash='';
@@ -635,7 +634,7 @@ window.addEventListener('storage',e=>{if(e.key!==KEY)return;try{const n=JSON.par
 /* phone action bar: away while the hero button or the booking itself is on screen */
 const pbar=$('pbar'),pbtn=$('pbarbtn');
 const updBar=()=>{let on=false;const h=location.hash.slice(1),b=byId(h);
-  if(!$('site').hidden){const hb=$('herobtn').getBoundingClientRect(),tm=$('termin').getBoundingClientRect();on=hb.bottom<0&&tm.top>innerHeight*.8;pbtn.textContent='Termin anfragen';pbtn.setAttribute('href','#termin');delete pbtn.dataset.scroll}
+  if(!$('site').hidden){const hb=$('herobtn').getBoundingClientRect(),tm=$('team').getBoundingClientRect();on=hb.bottom<0&&(tm.top>innerHeight*.8||tm.bottom<innerHeight*.2);pbtn.textContent='Termin anfragen';pbtn.setAttribute('href','#team');delete pbtn.dataset.scroll}
   else if(b&&!b.unknown&&$('buchen')){const bb=$('buchen').getBoundingClientRect(),cta=$('bp').querySelector('.bpinfo .btn');on=(!cta||cta.getBoundingClientRect().bottom<0)&&bb.top>innerHeight*.8;pbtn.textContent=`Termin bei ${b.name} anfragen`;pbtn.setAttribute('href','#'+h);pbtn.dataset.scroll='buchen'}
   pbar.classList.toggle('on',on)};
 addEventListener('scroll',()=>requestAnimationFrame(updBar),{passive:true});addEventListener('resize',updBar);
@@ -645,7 +644,7 @@ const route=()=>{const h=location.hash.slice(1),isShop=h==='shop',isB=!!byId(h);
   $('site').hidden=isShop||isB;$('shop').hidden=!isShop;$('bp').hidden=!isB;
   if(isShop){renderShop();window.scrollTo(0,0)}
   else if(isB)openBarber(h);
-  else{renderTiles();requestAnimationFrame(()=>{center(act,false);const t=h&&document.getElementById(h);if(t)t.scrollIntoView()})}
+  else{requestAnimationFrame(()=>{center(act,false);const t=h&&document.getElementById(h);if(t)t.scrollIntoView()})}
   requestAnimationFrame(updBar)};
 window.addEventListener('hashchange',route);
 
@@ -671,7 +670,7 @@ $('replay').addEventListener('click',()=>{location.hash='';showIntro()});
 /* start */
 route();
 const h0=location.hash.slice(1);
-if(h0!=='shop'){showIntro();const img=new Image();img.src='foto-hero.jpg'}
+if(h0!=='shop'){showIntro();const img=new Image();img.src='bild-hero.jpg'}
 else requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add('in')));
 }
 </script>
