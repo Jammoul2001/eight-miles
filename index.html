@@ -6,7 +6,7 @@
 <title>8 Miles Barbershop</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%230b0b0b%22/%3E%3Ctext x=%2216%22 y=%2224%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2222%22 fill=%22%23f0efec%22 text-anchor=%22middle%22%3E8%3C/text%3E%3C/svg%3E">
-<meta name="claude:search" content="Test website for a barbershop called 8 Miles, version 6, rebuilt after a dark black and white barbershop template Mo showed: near black ground, white capital letters in Inter Tight, square white buttons, black and white photos cut from the real shop photo. It opens on a short video that pulls back from the stripes of a chrome barber pole on light grey, real excerpts from the shop's Google reviews fly in from both sides and gather into a rating badge that stays bottom left, then the name swings in as white letters with a gold 3D edge, with a tagline and a Start button. Then a nav with centred links and a white button, a hero with a huge bold headline and a thin second word beside a tall black and white portrait, a wide photo strip of a beard trim, an about block with two overlapping photos, address and opening hours, a ruled price list with turn arrows, a team carousel to pick a barber and book with him, a staggered black and white gallery, a Google reviews preview without invented reviews, a footer with a sitemap, phone number, imprint and privacy pages, and a white closing band. Each barber has a page with a haircut gallery and an appointment request calendar; a shop view demo lets the barber accept or decline requests.">
+<meta name="claude:search" content="Test website for a barbershop called 8 Miles, version 6, rebuilt after a dark black and white barbershop template Mo showed: near black ground, white capital letters in Inter Tight, square white buttons, black and white photos cut from the real shop photo. It opens on a short video that pulls back from the stripes of a chrome barber pole on light grey, a calm rating badge bottom left shows the real Google score with rotating short review excerpts, and the name swings in as white letters with a gold 3D edge, with a tagline and a Start button. Then a nav with centred links and a white button, a hero with a huge bold headline and a thin second word beside a tall black and white portrait, a wide photo strip of a beard trim, an about block with two overlapping photos, address and opening hours, a ruled price list with turn arrows, a team carousel to pick a barber and book with him, a staggered black and white gallery, a Google reviews preview without invented reviews, a footer with a sitemap, phone number, imprint and privacy pages, and a white closing band. Each barber has a page with a haircut gallery and an appointment request calendar; a shop view demo lets the barber accept or decline requests.">
 <link rel="preload" href="assets/fonts/inter-normal-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bodoni-normal-latin-5.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -100,24 +100,7 @@ a{color:inherit}
 @keyframes sway{0%,100%{transform:rotateY(-17deg) rotateX(4deg) rotateZ(1.4deg)}50%{transform:rotateY(17deg) rotateX(-2deg) rotateZ(-1.4deg)}}
 @keyframes shade{0%,100%{opacity:.14}50%{opacity:0}}
 @keyframes glint{0%,100%{opacity:0}50%{opacity:.85}}
-/* intro reviews: real Google excerpts fly in from both sides, then gather into the badge */
-.ifly{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.ivc{position:absolute;width:min(300px,74vw);transition:opacity .45s var(--ease),transform .45s var(--ease)}
-.ivc.l{left:max(16px,3vw)}
-.ivc.r{right:max(16px,3vw)}
-.ivi{display:grid;gap:8px;padding:14px 16px 13px;background:rgba(14,13,12,.86);border:1px solid rgba(255,255,255,.1);border-radius:3px;box-shadow:0 18px 44px -12px rgba(0,0,0,.55);color:#f0efec;transform:rotate(var(--r,0deg));animation:ivL .95s cubic-bezier(.16,1,.3,1) both}
-.ivc.r .ivi{animation-name:ivR}
-@keyframes ivL{0%{opacity:0;transform:translate3d(-70vw,0,0) rotate(-14deg)}55%{opacity:1}100%{opacity:1;transform:rotate(var(--r,0deg))}}
-@keyframes ivR{0%{opacity:0;transform:translate3d(70vw,0,0) rotate(14deg)}55%{opacity:1}100%{opacity:1;transform:rotate(var(--r,0deg))}}
-.ivi p{margin:0;font:400 14.5px/1.42 var(--sans)}
-.ivs{color:#f2c45a;font-size:12px;letter-spacing:.14em;line-height:1}
-.ivn{display:flex;align-items:center;gap:8px;font:500 12px/1 var(--sans);color:#b3afa8}
-.ivn i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#2c2a27;color:#f0efec;font:600 11px/1 var(--sans)}
-.ivn small{margin-left:auto;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#7f7b75}
-@media(min-width:1200px){.ivc{width:330px}.ivi p{font-size:15.5px}}
-.ivc.out{opacity:0;transform:translateY(-14px) scale(.96)}
-.ivc.gone{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.12);transition:transform .75s cubic-bezier(.65,0,.35,1) var(--d,0s),opacity .3s ease calc(var(--d,0s) + .45s)}
-/* the real Google rating stays bottom left once the reviews have gathered */
+/* the real Google rating sits bottom left once the name appears (Mo: calm, no flying cards) */
 .ibadge{position:absolute;left:max(16px,3vw);bottom:max(16px,3vw);z-index:2;width:min(330px,calc(100vw - 32px));padding:16px 18px;background:rgba(14,13,12,.88);border:1px solid rgba(255,255,255,.12);border-radius:3px;box-shadow:0 22px 50px -16px rgba(0,0,0,.6);color:#f0efec;opacity:0;transform:translateY(14px) scale(.97);transform-origin:0 100%;transition:opacity .5s var(--ease) .25s,transform .7s cubic-bezier(.34,1.4,.5,1) .25s;pointer-events:none}
 .intro.rated .ibadge{opacity:1;transform:none}
 .intro.out .ibadge{transition-delay:0s}
@@ -377,14 +360,13 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
 @media(max-width:900px){.hgrid2{grid-template-columns:minmax(0,1fr);min-height:0}.htext{padding:36px 0 28px}.hpic{aspect-ratio:4/5;max-height:78svh}.about{grid-template-columns:minmax(0,1fr)}.bgrid{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.req{grid-template-columns:100px minmax(0,1fr)}.act{grid-column:1/-1}}
 @media(max-width:760px){.bpgrid{grid-template-columns:minmax(0,1fr)}.bpphoto{max-width:360px;width:100%}.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.nav .wrap{grid-template-columns:minmax(0,1fr) auto;padding-block:8px;min-height:60px}.links{grid-column:1/-1;order:3;justify-content:flex-start;gap:22px;overflow-x:auto;scrollbar-width:none}.links a{flex:none;padding:8px 0}.navcta{display:none}.arrow{display:none}.pbar{display:block}.shead{margin-bottom:36px}.foot{padding-bottom:96px}.shead>p{text-align:left}}
 @media(max-width:600px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(20,44px);gap:8px}.g1{grid-area:1/1/6/2}.g5{grid-area:1/2/5/3}.g2{grid-area:6/1/11/2}.g3{grid-area:5/2/10/3}.g4{grid-area:11/1/16/2}.g6{grid-area:10/2/16/3}.g7{grid-area:16/1/21/3}.hbot{display:grid;justify-content:stretch}.hact{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.hact .btn{padding:0 10px;white-space:nowrap}.rtrack{grid-auto-columns:84%;gap:16px}.rbar{display:none}.rfoot{justify-content:space-between}.row2,.svcs{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:minmax(0,1fr)}.req{grid-template-columns:minmax(0,1fr)}.when{display:flex;align-items:baseline;gap:12px}.fbot a:last-child{margin-left:0}.ainfo{grid-template-columns:minmax(0,1fr)}.svpic{width:96px}.plist li{grid-template-columns:22px minmax(0,1fr) auto;gap:2px 12px}.bpname{font-size:64px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.n3de{transition:none;transform:none}.n3dw,.n3dw i,.ivi,.intro.rated .ibs i{animation:none}.n3dw{transform:rotateY(-12deg) rotateX(4deg)}.ivc,.ibadge,.ibq{transition:none}.gi img{transition:none}.tc,.hpic i,.hstrip i,.h1 .ln>span,.hstil .ln>span,.hfade,.pbar{transition:none}.pname>*,.ivid,.scrim{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.n3de{transition:none;transform:none}.n3dw,.n3dw i,.intro.rated .ibs i{animation:none}.n3dw{transform:rotateY(-12deg) rotateX(4deg)}.ibadge,.ibq{transition:none}.gi img{transition:none}.tc,.hpic i,.hstrip i,.h1 .ln>span,.hstil .ln>span,.hfade,.pbar{transition:none}.pname>*,.ivid,.scrim{transition:none}}
 </style>
 </head>
 <body>
 <div class="intro" id="intro" hidden>
   <video class="ivid" id="ivid" muted playsinline preload="auto" poster="intro-start.jpg" aria-hidden="true"></video>
   <i class="scrim" aria-hidden="true"></i>
-  <div class="ifly" id="ifly" aria-hidden="true"></div>
   <div class="ibadge" id="ibadge" role="img" aria-label="Google Bewertung 4,8 von 5 Sternen bei 99 Rezensionen"><div class="ibi"><b class="ibn">4,8</b><div><span class="ibs" aria-hidden="true"><i>★</i><i>★</i><i>★</i><i>★</i><i class="p">★</i></span><span class="ibl">99 Rezensionen auf Google</span></div></div><p class="ibq" id="ibq" aria-hidden="true"></p></div>
   <div class="pname"><b class="n3d"><span class="sr">8 Miles</span><span class="n3de" aria-hidden="true"><span class="n3dw"><i style="--z:9;color:#2b200f;text-shadow:0 .1em .28em rgba(0,0,0,.6)">8 Miles</i><i style="--z:8;color:#45341a">8 Miles</i><i style="--z:7;color:#5d4723">8 Miles</i><i style="--z:6;color:#755a2d">8 Miles</i><i style="--z:5;color:#8c6c37">8 Miles</i><i style="--z:4;color:#a27e42">8 Miles</i><i style="--z:3;color:#b8914f">8 Miles</i><i style="--z:2;color:#cca45e">8 Miles</i><i style="--z:1;color:#dfb970">8 Miles</i><i class="f">8 Miles</i><i class="sh">8 Miles</i><i class="gl">8 Miles</i></span></span></b><em>Mehr als nur ein Haarschnitt</em><i class="pline" aria-hidden="true"></i><button class="btn" id="enter" type="button">Start</button></div>
   <button class="skip" id="skip" type="button">Überspringen</button>
@@ -768,41 +750,25 @@ window.addEventListener('hashchange',route);
 
 const hero=$('top');
 
-/* intro: the video pulls back from the pole while real Google reviews fly in from both sides;
-   they gather into the rating badge bottom left, then the 3D name swings in with the Start button */
-const intro=$('intro'),vid=$('ivid'),ifly=$('ifly'),ibq=$('ibq');
+/* intro: the video pulls back from the pole, then the 3D name swings in with the Start button
+   and the real Google rating appears bottom left with short verbatim review excerpts */
+const intro=$('intro'),vid=$('ivid'),ibq=$('ibq');
 const RV=[['Red A.','Das Team ist cool, locker und witzig.'],['Marina','Die Jungs dort sind klasse!'],['M. J.','Mein Vater sieht danach immer 10 Jahre jünger aus :)'],['Thomas W.','Kann nur Positives nennen!'],['Furkan K.','Die Beratung war top'],['Red A.','Man fühlt sich direkt wohl'],['M. J.','Hier sind alle sehr freundlich und hilfsbereit.'],['Thomas W.','Grüße an die Jungs, machen einen mega Job!'],['Marina','Einfach super!'],['Furkan K.','Mein Friseur war äußerst professionell'],['M. J.','Es ist hierbei sehr genau und gründlich.'],['Thomas W.','Nur weiterzuempfehlen!'],['Furkan K.','Von dem Moment an, als ich den Salon betrat, wurde ich herzlich empfangen.'],['Red A.','War heute zum Haare schneiden hier und bin echt zufrieden.'],['Marina','Immer zufrieden mit der Leistung!'],['M. J.','Diesen Barbershop kann ich sehr empfehlen!'],['Thomas W.','Freundlichkeit und Entgegenkommen stehen an erster Stelle.']];
-const PHONE=matchMedia('(max-width:700px)');
-let ivT=[],ivS=[],ivOn=false,ivQ=12,nmd=false;
+let ivT=[],ivQ=0,nmd=false;
 const later=(f,ms)=>{ivT.push(setTimeout(f,ms))};
-const ivStop=()=>{ivT.forEach(clearTimeout);ivT=[];ivOn=false};
-const ivClear=()=>{ivStop();ifly.textContent='';ivS=[];intro.classList.remove('rated')};
-const slots=()=>PHONE.matches?[['l',7],['r',22],['l',58],['r',73]]:[['l',9],['r',15],['l',39],['r',45],['l',68],['r',74]];
-const ivCard=i=>{const sl=slots(),k=i%sl.length,[side,y]=sl[k],old=ivS[k],[n,t]=RV[i],c=document.createElement('div');
-  if(old){old.classList.add('out');setTimeout(()=>old.remove(),600)}
-  c.className='ivc '+side;c.style.top=y+'%';c.style.setProperty('--r',((i*37%7)-3)*.8+'deg');
-  c.innerHTML=`<div class="ivi"><span class="ivs">★★★★★</span><p>„${esc(t)}“</p><span class="ivn"><i>${esc(n[0])}</i>${esc(n)}<small>Google</small></span></div>`;
-  ifly.appendChild(c);ivS[k]=c};
-const ivRun=(span,n)=>{if(ivOn)return;ivOn=true;for(let i=0;i<n;i++)later(()=>ivCard(i),250+i*span/n)};
+const ivClear=()=>{ivT.forEach(clearTimeout);ivT=[];intro.classList.remove('rated')};
 const ivQuote=first=>{const [n,t]=RV[ivQ%RV.length];ivQ++;
   const put=()=>{ibq.innerHTML=`„${esc(t)}“<span>${esc(n)} auf Google</span>`;ibq.classList.remove('sw')};
   if(first)put();else{ibq.classList.add('sw');later(put,420)}
   if(!RM.matches)later(()=>ivQuote(false),4600)};
-const ivGather=()=>{ivStop();const b=$('ibadge').getBoundingClientRect(),bx=b.left+b.width*.3,by=b.top+b.height*.4;
-  [...ifly.children].filter(c=>!c.classList.contains('out')).forEach((c,j)=>{const r=c.getBoundingClientRect();
-    c.style.setProperty('--dx',bx-r.left-r.width/2+'px');c.style.setProperty('--dy',by-r.top-r.height/2+'px');c.style.setProperty('--d',j*.06+'s');c.classList.add('gone')});
-  intro.classList.add('rated');ivQuote(true);later(()=>{ifly.textContent='';ivS=[]},1700)};
-const named=()=>{if(nmd)return;nmd=true;const had=ifly.children.length;ivGather();if(had)later(()=>intro.classList.add('named'),380);else intro.classList.add('named')};
-const still=()=>{if(intro.classList.contains('still'))return;intro.classList.add('still');
-  if(RM.matches||nmd){named();return}
-  ivRun(2000,8);later(named,2900)};
+const named=()=>{if(nmd)return;nmd=true;intro.classList.add('named','rated');ivQuote(true)};
+const still=()=>{intro.classList.add('still');named()};
 const endIntro=()=>{intro.classList.add('out');document.documentElement.classList.remove('lock');const h=location.hash.slice(1),t=h&&document.getElementById(h);if(t&&h!=='top'&&!$('site').hidden)t.scrollIntoView();setTimeout(()=>{intro.hidden=true;ivClear();try{vid.pause()}catch(e){}},760);setTimeout(()=>hero.classList.add('in'),250)};
-const showIntro=()=>{window.scrollTo(0,0);hero.classList.remove('in');ivClear();nmd=false;ivQ=12;intro.hidden=false;intro.classList.remove('out','named','still');document.documentElement.classList.add('lock');
+const showIntro=()=>{window.scrollTo(0,0);hero.classList.remove('in');ivClear();nmd=false;ivQ=0;intro.hidden=false;intro.classList.remove('out','named','still');document.documentElement.classList.add('lock');
   if(RM.matches){still();return}
   if(!vid.getAttribute('src')){const sd=navigator.connection&&navigator.connection.saveData;vid.src=sd?'intro-8miles-720p.mp4':'intro-8miles-1080p.mp4'}
   try{vid.currentTime=0}catch(e){}
   const p=vid.play();if(p&&p.catch)p.catch(still)};
-vid.addEventListener('playing',()=>{if(!intro.hidden&&!nmd&&!intro.classList.contains('still'))ivRun(3300,12)});
 vid.addEventListener('timeupdate',()=>{if(vid.duration&&vid.currentTime>vid.duration-1.5)named()});
 vid.addEventListener('ended',named);
 vid.addEventListener('error',still);
