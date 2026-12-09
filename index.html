@@ -107,7 +107,7 @@ a{color:inherit}
 .hmeta b{color:var(--ink);font-weight:500}
 .hact{display:flex;flex-wrap:wrap;gap:10px}
 .hpic,.hstrip{position:relative;overflow:hidden;background:#1a1a1a}
-.hpic i,.hstrip i{position:absolute;inset:0;background:url(bild-hero.jpg) 50% 15%/cover;transform:scale(1.06);transition:transform 1.4s var(--ease-in)}
+.hpic i,.hstrip i{position:absolute;inset:0;background:url(bild-oben.jpg) 50% 15%/cover;transform:scale(1.06);transition:transform 1.4s var(--ease-in)}
 .hstrip{height:clamp(190px,26vw,400px);margin-top:clamp(16px,2vw,28px)}
 .hstrip i{background-image:url(bild-streifen.jpg);background-position:50% 50%}
 .hero.in .hpic i,.hero.in .hstrip i{transform:none}
@@ -677,7 +677,7 @@ $('replay').addEventListener('click',()=>{location.hash='';showIntro()});
 /* start */
 route();
 const h0=location.hash.slice(1);
-if(h0!=='shop'){showIntro();const img=new Image();img.src='bild-hero.jpg'}
+if(h0!=='shop'){showIntro();const img=new Image();img.src='bild-oben.jpg'}
 else requestAnimationFrame(()=>requestAnimationFrame(()=>hero.classList.add('in')));
 }
 </script>
