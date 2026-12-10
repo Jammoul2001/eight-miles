@@ -6,7 +6,7 @@
 <title>8 Miles Barbershop</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 fill=%22%230b0b0b%22/%3E%3Ctext x=%2216%22 y=%2224%22 font-family=%22Arial%22 font-weight=%22700%22 font-size=%2222%22 fill=%22%23f0efec%22 text-anchor=%22middle%22%3E8%3C/text%3E%3C/svg%3E">
-<meta name="claude:search" content="Test website for a barbershop called 8 Miles, version 6, rebuilt after a dark black and white barbershop template Mo showed: near black ground, white capital letters in Inter Tight, square white buttons, black and white photos cut from the real shop photo. It opens on a short video that pulls back from the stripes of a chrome barber pole on light grey, a calm rating badge bottom left shows the real Google score with rotating short review excerpts, and the name swings in as white letters with a gold 3D edge, with a tagline and a Start button. Then a nav with centred links and a white button, a hero with a huge bold headline and a thin second word beside a tall black and white portrait, a wide photo strip of a beard trim, an about block with two overlapping photos, address and opening hours, a ruled price list with turn arrows, a team carousel to pick a barber and book with him, a staggered black and white gallery, a Google reviews preview without invented reviews, a footer with a sitemap, phone number, imprint and privacy pages, and a white closing band. Each barber has a page with a haircut gallery and an appointment request calendar; a shop view demo lets the barber accept or decline requests.">
+<meta name="claude:search" content="Test website for a barbershop called 8 Miles, version 6, rebuilt after a dark black and white barbershop template Mo showed: near black ground, white capital letters in Inter Tight, square white buttons, black and white photos cut from the real shop photo. It opens on a short video that pulls back from the stripes of a chrome barber pole on light grey, a calm rating badge bottom left shows the real Google score with rotating short review excerpts, and the name swings in as white letters with a gold 3D edge, with a tagline and a Start button. Then a nav with centred links and a white button, a hero with a huge bold headline and a thin second word beside a tall black and white portrait, a wide photo strip of a beard trim, an about block with two overlapping photos, address and opening hours, a ruled price list with turn arrows, a team carousel to pick a barber and book with him, a staggered black and white gallery, a Google reviews preview without invented reviews, a light section where a black and gold hair clipper with the 8 Miles name (an AI illustration) comes apart while scrolling and its blade, motor, housing and battery point to short care notes, a footer with a sitemap, phone number, imprint and privacy pages, and a white closing band. Each barber has a page with a haircut gallery and an appointment request calendar; a shop view demo lets the barber accept or decline requests.">
 <link rel="preload" href="assets/fonts/inter-normal-latin-1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bodoni-normal-latin-5.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -118,6 +118,30 @@ a{color:inherit}
 .intro.rated .ibs i:first-child{animation-delay:.55s}
 @keyframes ibpop{0%{opacity:0;transform:scale(.2) rotate(-30deg)}100%{opacity:1;transform:none}}
 @media(max-height:520px){.ibq{display:none}.ibn{font-size:30px}}
+/* clipper: whole at first, then the parts glide apart on scroll and point to their labels (AI illustration from ChatGPT) */
+.rzfade{height:clamp(80px,10vw,140px);background:linear-gradient(#0b0b0b,#dedcd8)}
+.rzfade.up{background:linear-gradient(#dedcd8,#0b0b0b)}
+.rz{position:relative;height:300vh;background:#dedcd8;color:#0b0b0b;--lg:clamp(18px,3vw,44px)}
+.rzpin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding:0 var(--gut)}
+.rzgrid{display:grid;grid-template-columns:minmax(0,420px) auto;justify-content:center;align-items:center;gap:clamp(32px,7vw,130px);height:100%;padding-top:68px}
+.rztext .label{color:#5b5954}
+.rztext h2{font-size:clamp(28px,3.4vw,48px)}
+.rztext .lead{color:#3d3b37;margin-top:14px}
+.rzfig{position:relative;display:flex;gap:var(--lg);height:min(78svh,760px)}
+.rzbox{position:relative;height:100%;aspect-ratio:680/1536}
+.rzbox::before{content:'';position:absolute;inset:-8% -60%;background:radial-gradient(closest-side,rgba(255,255,255,.8),rgba(255,255,255,0))}
+.rzbox img{position:absolute;display:block;height:auto}
+.rzganz{inset:0;width:100%;height:100%!important;z-index:2}
+.rzp{opacity:0;z-index:1}
+.rzl{position:absolute;right:calc(-1 * var(--lg));height:0;z-index:3;opacity:0}
+.rzl .ln{position:absolute;left:0;right:0;top:-.5px;height:1px;background:#171513;transform:scaleX(0);transform-origin:0 50%}
+.rzl .dot{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:#c9a24a;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+.rzlabels{position:relative;width:clamp(150px,17vw,250px);margin:0;padding:0;list-style:none}
+.rzlabels li{position:absolute;left:0;top:0;padding-left:10px;border-left:2px solid #c9a24a;opacity:0;transform:translate3d(10px,-50%,0)}
+.rzlabels b{display:block;font:600 11px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#7c5f22}
+.rzlabels span{display:block;font:400 16px/1.35 var(--sans);color:#171513}
+@media(max-width:700px){.rz{height:260vh}.rzgrid{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-items:start;gap:14px;padding:84px 0 18px}.rztext h2{font-size:26px}.rztext .lead{font-size:15px;margin-top:8px}.rzfig{height:100%;max-height:540px;justify-content:center}.rzlabels{width:128px}.rzlabels span{font-size:13px}.rzlabels b{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.rz{height:auto}.rzpin{position:relative;height:auto;padding-block:100px 80px}.rzganz{opacity:0}.rzp,.rzl,.rzlabels li{opacity:1}.rzl .ln{transform:none}.rzlabels li{transform:translate3d(0,-50%,0)}}
 /* legal pages and the booking note */
 .legal .wrap{max-width:780px}
 .legal h1{font-size:clamp(32px,4.4vw,52px);margin:6px 0 28px}
@@ -423,6 +447,22 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
   </div>
 </section>
 
+<div class="rzfade" aria-hidden="true"></div>
+<section class="rz" id="werkzeug" aria-labelledby="rzh">
+  <div class="rzpin">
+    <div class="wrap rzgrid">
+      <div class="rztext"><span class="label">Werkzeug</span><h2 id="rzh">Sauber bis ins Innere.</h2><p class="lead">So pflegen wir jede Maschine, bevor du dich setzt.</p></div>
+      <div class="rzfig">
+        <div class="rzbox" role="img" aria-label="Schwarz goldene Haarschneidemaschine mit 8 Miles Schriftzug, die sich in Klingen, Gehäuse, Motor, Platine und Akku zerlegt">
+          <img class="rzganz" src="rasierer/ganz.webp" alt="" loading="lazy" decoding="async"><img class="rzp" src="rasierer/teil-motor.webp" alt="" loading="lazy" decoding="async" style="left:37.206%;top:35.612%;width:26.176%" data-m="0,-85,0.2,0.52"><img class="rzp" src="rasierer/teil-board.webp" alt="" loading="lazy" decoding="async" style="left:36.471%;top:54.102%;width:27.941%" data-m="0,-148,0.22,0.54"><img class="rzp" src="rasierer/teil-battery.webp" alt="" loading="lazy" decoding="async" style="left:41.471%;top:69.531%;width:17.5%" data-m="0,-181,0.24,0.56"><img class="rzp" src="rasierer/teil-bottom.webp" alt="" loading="lazy" decoding="async" style="left:28.529%;top:81.771%;width:43.824%" data-m="0,-141,0.2,0.52"><img class="rzp" src="rasierer/teil-screwtl.webp" alt="" loading="lazy" decoding="async" style="left:15.588%;top:10.352%;width:7.5%" data-m="129,81,0.18,0.5"><img class="rzp" src="rasierer/teil-screwtr.webp" alt="" loading="lazy" decoding="async" style="left:77.647%;top:10.482%;width:7.353%" data-m="-128,79,0.18,0.5"><img class="rzp" src="rasierer/teil-shelll.webp" alt="" loading="lazy" decoding="async" style="left:2.794%;top:37.63%;width:20.735%" data-m="190,-54,0.1,0.4"><img class="rzp" src="rasierer/teil-shellr.webp" alt="" loading="lazy" decoding="async" style="left:77.059%;top:37.63%;width:20.735%" data-m="-189,-54,0.1,0.4"><img class="rzp" src="rasierer/teil-top.webp" alt="" loading="lazy" decoding="async" style="left:25.441%;top:14.128%;width:49.559%" data-m="0,29,0.15,0.45"><img class="rzp" src="rasierer/teil-lever.webp" alt="" loading="lazy" decoding="async" style="left:8.088%;top:20.117%;width:13.382%" data-m="31,67,0.13,0.43"><img class="rzp" src="rasierer/teil-blade.webp" alt="" loading="lazy" decoding="async" style="left:25.588%;top:1.497%;width:49.265%" data-m="0,133,0.18,0.5"><span class="rzl" style="left:69.1%;top:7.2%"><i class="ln"></i><i class="dot"></i></span><span class="rzl" style="left:61.8%;top:44.5%"><i class="ln"></i><i class="dot"></i></span><span class="rzl" style="left:87.4%;top:58.6%"><i class="ln"></i><i class="dot"></i></span><span class="rzl" style="left:57.4%;top:78.5%"><i class="ln"></i><i class="dot"></i></span>
+        </div>
+        <ol class="rzlabels"><li style="top:7.2%"><b>Klingen</b><span>Geschärft und geölt</span></li><li style="top:44.5%"><b>Motor</b><span>Sauber, kein Haar drin</span></li><li style="top:58.6%"><b>Gehäuse</b><span>Nach jedem Kunden desinfiziert</span></li><li style="top:78.5%"><b>Akku</b><span>Immer geladen</span></li></ol>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="rzfade up" aria-hidden="true"></div>
+
 <section class="band" id="leistungen">
   <div class="wrap">
     <div class="svhead">
@@ -491,7 +531,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
     <h2>Verbraucherstreitbeilegung</h2>
     <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
     <h2>Bilder</h2>
-    <p>Teamfoto: 8 Miles. Weitere Fotos: Unsplash (Unsplash Lizenz), als Beispielfotos, bis eigene Fotos vom Laden vorliegen. Intro Video: mit KI erstellt.</p>
+    <p>Teamfoto: 8 Miles. Weitere Fotos: Unsplash (Unsplash Lizenz), als Beispielfotos, bis eigene Fotos vom Laden vorliegen. Intro Video und Grafik der Haarschneidemaschine: mit KI erstellt.</p>
     <h2>Webdesign</h2>
     <p><a href="https://jh-develop.de" target="_blank" rel="noopener">JH Develop</a></p>
   </article>
@@ -775,6 +815,22 @@ vid.addEventListener('error',still);
 $('skip').addEventListener('click',endIntro);
 $('enter').addEventListener('click',endIntro);
 $('replay').addEventListener('click',()=>{location.hash='';showIntro()});
+
+/* clipper: stays whole, then glides apart while scrolling; each part points to its label */
+const rz=$('werkzeug');
+if(rz){const box=rz.querySelector('.rzbox'),ganz=rz.querySelector('.rzganz'),parts=[...rz.querySelectorAll('.rzp')].map(el=>[el,el.dataset.m.split(',').map(Number)]),
+  lines=[...rz.querySelectorAll('.rzl')],lns=lines.map(l=>l.firstChild),labs=[...rz.querySelectorAll('.rzlabels li')];
+  const cl=(v,a,b)=>Math.min(1,Math.max(0,(v-a)/(b-a))),io=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+  let k=1,busy=false;
+  const draw=()=>{busy=false;const r=rz.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;
+    const span=rz.offsetHeight-innerHeight,p=RM.matches||span<=0?1:cl(-r.top,0,span),fo=cl(p,.08,.2);
+    ganz.style.opacity=1-cl(p,.1,.24);
+    parts.forEach(([el,[dx,dy,a,b]])=>{const e=1-io(cl(p,a,b));el.style.opacity=fo;el.style.transform=`translate3d(${(dx*k*e).toFixed(1)}px,${(dy*k*e).toFixed(1)}px,0)`});
+    lines.forEach((l,i)=>{const t=io(cl(p,.56+i*.06,.63+i*.06)),u=io(cl(p,.6+i*.06,.67+i*.06));l.style.opacity=t>0?1:0;lns[i].style.transform=`scaleX(${t.toFixed(3)})`;labs[i].style.opacity=u;labs[i].style.transform=`translate3d(${((1-u)*10).toFixed(1)}px,-50%,0)`})};
+  const req=()=>{if(!busy){busy=true;requestAnimationFrame(draw)}};
+  const size=()=>{k=box.clientWidth/680;draw()};
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',size);RM.addEventListener&&RM.addEventListener('change',size);
+  if('ResizeObserver' in window)new ResizeObserver(size).observe(box);size()}
 
 /* start */
 route();
