@@ -806,7 +806,7 @@ const still=()=>{intro.classList.add('still');named()};
 const endIntro=()=>{intro.classList.add('out');document.documentElement.classList.remove('lock');const h=location.hash.slice(1),t=h&&document.getElementById(h);if(t&&h!=='top'&&!$('site').hidden)t.scrollIntoView();setTimeout(()=>{intro.hidden=true;ivClear();try{vid.pause()}catch(e){}},760);setTimeout(()=>hero.classList.add('in'),250)};
 const showIntro=()=>{window.scrollTo(0,0);hero.classList.remove('in');ivClear();nmd=false;ivQ=0;intro.hidden=false;intro.classList.remove('out','named','still');document.documentElement.classList.add('lock');
   if(RM.matches){still();return}
-  if(!vid.getAttribute('src')){const sd=navigator.connection&&navigator.connection.saveData;vid.src=sd?'intro-8miles-720p.mp4':'intro-8miles-1080p.mp4'}
+  if(!vid.getAttribute('src')){const sd=navigator.connection&&navigator.connection.saveData;vid.src=sd?'intro-v21-720p.mp4':'intro-v21-1080p.mp4'}
   try{vid.currentTime=0}catch(e){}
   const p=vid.play();if(p&&p.catch)p.catch(still)};
 vid.addEventListener('timeupdate',()=>{if(vid.duration&&vid.currentTime>vid.duration-1.5)named()});
