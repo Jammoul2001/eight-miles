@@ -247,6 +247,7 @@ a{color:inherit}
 .ap1{left:0;top:0;width:66%;height:82%;background-image:url(foto-team.jpg);background-position:50% 6%}
 .ap2{right:4%;bottom:0;width:46%;height:56%;background-image:url(laden-1.jpg);background-position:50% 50%}
 .atext{display:grid;gap:20px;align-content:center}
+.atxt{display:grid;gap:20px}
 .ainfo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px;margin-top:12px;padding-top:24px;border-top:1px solid var(--line)}
 .ainfo .label{margin-bottom:10px}
 .addr{font:500 13px/1.7 var(--sans);letter-spacing:.06em;text-transform:uppercase}
@@ -440,6 +441,27 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
 @media(max-width:900px){.hgrid2{grid-template-columns:minmax(0,1fr);min-height:0}.htext{padding:36px 0 28px}.hpic{aspect-ratio:4/5;max-height:78svh}.about{grid-template-columns:minmax(0,1fr)}.bgrid{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.req{grid-template-columns:100px minmax(0,1fr)}.act{grid-column:1/-1}}
 @media(max-width:760px){.bpgrid{grid-template-columns:minmax(0,1fr)}.bpphoto{max-width:360px;width:100%}.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.nav .wrap{grid-template-columns:minmax(0,1fr) auto;padding-block:8px;min-height:60px}.links{grid-column:1/-1;order:3;justify-content:flex-start;gap:22px;overflow-x:auto;scrollbar-width:none}.links a{flex:none;padding:8px 0}.navcta{display:none}.arrow{display:none}.pbar{display:block}.shead{margin-bottom:36px}.foot{padding-bottom:96px}.shead>p{text-align:left}}
 @media(max-width:600px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(20,44px);gap:8px}.g1{grid-area:1/1/6/2}.g5{grid-area:1/2/5/3}.g2{grid-area:6/1/11/2}.g3{grid-area:5/2/10/3}.g4{grid-area:11/1/16/2}.g6{grid-area:10/2/16/3}.g7{grid-area:16/1/21/3}.hbot{display:grid;justify-content:stretch}.hact{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.hact .btn{padding:0 10px;white-space:nowrap}.rtrack{grid-auto-columns:84%;gap:16px}.rbar{display:none}.rfoot{justify-content:space-between}.row2,.svcs{grid-template-columns:minmax(0,1fr)}.fgrid{grid-template-columns:minmax(0,1fr)}.req{grid-template-columns:minmax(0,1fr)}.when{display:flex;align-items:baseline;gap:12px}.fbot a:last-child{margin-left:0}.ainfo{grid-template-columns:minmax(0,1fr)}.svpic{width:96px}.plist li{grid-template-columns:22px minmax(0,1fr) auto;gap:2px 12px}.bpname{font-size:64px}}
+/* phones and tablets: same order as on the computer, the photos stay smaller beside the words */
+@media(max-width:900px){
+.hgrid2{grid-template-columns:minmax(0,1fr) minmax(0,var(--hpw,41%));grid-template-areas:"h1 h1" "sub pic" "stil pic" "bot bot";column-gap:var(--hcg,16px);row-gap:0;align-items:start}
+.htext{display:contents}
+.h1{grid-area:h1;padding:30px 0 20px}
+.hsub{grid-area:sub;margin-top:0}
+.hstil{grid-area:stil;align-self:end;justify-self:end;margin-top:16px}
+.hpic{grid-area:pic;align-self:stretch;aspect-ratio:auto;max-height:none;min-height:var(--hph,220px)}
+.hbot{grid-area:bot;margin-top:0;padding-top:28px}
+.hstrip{height:clamp(110px,28vw,240px)}
+.about{grid-template-columns:minmax(0,var(--apw,41%)) minmax(0,1fr);grid-template-areas:"h2 h2" "pics txt" "info info" "btn btn";column-gap:var(--hcg,16px);row-gap:16px;align-items:start}
+.atext{display:contents}
+.atext h2{grid-area:h2;margin-bottom:4px}
+.atxt{grid-area:txt;gap:16px}
+.apics{grid-area:pics;align-self:stretch;aspect-ratio:auto;display:grid;grid-template-rows:minmax(0,1.35fr) minmax(0,1fr);gap:8px;min-height:var(--aph,240px)}
+.ap1,.ap2{position:static;width:auto;height:auto}
+.ainfo{grid-area:info;margin-top:8px}
+.atext>.btn{grid-area:btn;margin-top:4px}}
+@media(min-width:601px) and (max-width:900px){.hero{--hpw:38%;--hcg:28px;--hph:360px}.about{--apw:40%;--hcg:28px;--aph:300px}}
+@media(max-width:600px){.hsub,.atxt .up{font-size:12px;line-height:1.75;letter-spacing:.04em}}
+@media(max-width:370px){.hero,.about{--hcg:12px}.h1,.hstil{font-size:42px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro.rm{opacity:0;transition:opacity .5s var(--ease)}.intro.out .pname{transform:none}.n3de{transition:none;transform:none}.n3dw,.n3dw i,.intro.rated .ibs i{animation:none}.n3dw{transform:rotateY(-12deg) rotateX(4deg)}.ibadge,.ibq{transition:none}.gi img{transition:none}.tc,.hpic i,.hstrip i,.h1 .ln>span,.hstil .ln>span,.hfade,.pbar{transition:none}.pname>*,.ivid,.scrim{transition:none}}
 </style>
 </head>
@@ -493,8 +515,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
     <div class="apics"><div class="ap1" role="img" aria-label="Drei Männer vom 8 Miles Team auf einer Terrasse, schwarz weiß" data-ta="aria-label:a_ap1"></div><div class="ap2" role="img" aria-label="Barbershop mit Ziegelwand, Spiegeln und Stühlen, Beispielfoto" data-ta="aria-label:a_ap2"></div></div>
     <div class="atext">
       <h2 data-t="about">Über uns</h2>
-      <p class="up" data-t="ab1">Bei 8 Miles nehmen wir uns Zeit für dich. Wir hören zu, beraten ehrlich und schneiden, bis alles sitzt.</p>
-      <p class="up" data-t="ab2">Ob Haarschnitt, Maschinenschnitt oder Bart: Chef Yaser und sein Team arbeiten ruhig, sauber und genau. Komm vorbei und überzeug dich selbst.</p>
+      <div class="atxt"><p class="up" data-t="ab1">Bei 8 Miles nehmen wir uns Zeit für dich. Wir hören zu, beraten ehrlich und schneiden, bis alles sitzt.</p>
+      <p class="up" data-t="ab2">Ob Haarschnitt, Maschinenschnitt oder Bart: Chef Yaser und sein Team arbeiten ruhig, sauber und genau. Komm vorbei und überzeug dich selbst.</p></div>
       <div class="ainfo">
         <div><span class="label" data-t="l_addr">Adresse</span><p class="addr">Ostring Center, Ostring 19<br>76829 Landau in der Pfalz</p></div>
         <div><span class="label" data-t="l_hours">Öffnungszeiten</span><dl class="hours" data-t="hours"><dt>Montag bis Freitag</dt><dd>9 bis 19 Uhr</dd><dt>Samstag</dt><dd>9 bis 18 Uhr</dd><dt>Sonntag</dt><dd>geschlossen</dd></dl></div>
